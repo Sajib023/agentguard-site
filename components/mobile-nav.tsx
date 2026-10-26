@@ -32,8 +32,8 @@ export function MobileNav() {
           className="flex items-center justify-between px-5 py-2.5 rounded-2xl border border-black/[0.08]"
           style={NAV_STYLE}
         >
-          <a href="#" className="flex items-center gap-2 group">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <a href="#" className="flex items-center gap-2.5 group">
+            <img src="/icon.svg" alt="AgentGuard Logo" className="w-5 h-5 rounded-md group-hover:scale-105 transition-transform" />
             <span className="font-pixel text-xs tracking-[0.25em] text-[#111] font-semibold group-hover:opacity-75 transition-opacity">
               AGENTGUARD
             </span>

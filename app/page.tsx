@@ -642,8 +642,8 @@ export default function AgentGuardPublicPage() {
       {/* ── FOOTER ────────────────────────────────────────────────────────── */}
       <footer className="py-12 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-[#F5F4F0]">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-2.5">
+            <img src="/icon.svg" alt="AgentGuard Logo" className="w-5 h-5 rounded-md" />
             <span className="font-pixel text-xs tracking-[0.25em] text-black/70 font-semibold">AGENTGUARD</span>
           </div>
 
