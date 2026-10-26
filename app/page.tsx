@@ -55,9 +55,15 @@ function Tag({ children }: { children: React.ReactNode }) {
   )
 }
 
+const INSTALL_COMMANDS = {
+  linux: "curl -fsSL https://agentguard.sajib.tech/install.sh | bash",
+  windows: "irm https://agentguard.sajib.tech/install.ps1 | iex",
+} as const
+
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function AgentGuardPublicPage() {
-  const [copied, setCopied] = useState(false)
+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null)
+  const [installOs, setInstallOs] = useState<"linux" | "windows">("linux")
   const [heroReady, setHeroReady] = useState(false)
   const [visualReady, setVisualReady] = useState(false)
 
@@ -70,10 +76,19 @@ export default function AgentGuardPublicPage() {
     return () => clearTimeout(t)
   }, [])
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const ua = window.navigator.userAgent.toLowerCase()
+      if (ua.includes("win")) {
+        setInstallOs("windows")
+      }
+    }
+  }, [])
+
   const copyCommand = (cmd: string) => {
     navigator.clipboard.writeText(cmd)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
+    setCopiedCmd(cmd)
+    setTimeout(() => setCopiedCmd(null), 2500)
   }
 
   const handleMouse = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -162,32 +177,64 @@ export default function AgentGuardPublicPage() {
 
           {/* One-click install command snippet */}
           <div
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10 max-w-xl"
+            className="flex flex-col gap-2.5 mb-10 max-w-xl"
             style={{
               opacity: heroReady ? 1 : 0,
               transform: heroReady ? "translateY(0px)" : "translateY(20px)",
               transition: "opacity 0.9s cubic-bezier(0.16,1,0.3,1) 140ms, transform 0.9s cubic-bezier(0.16,1,0.3,1) 140ms",
             }}
           >
-            <div className="flex-1 flex items-center justify-between px-4 py-3 rounded-xl bg-white/90 border border-black/10 shadow-sm backdrop-blur-md font-mono text-xs text-[#111] overflow-x-auto">
-              <span className="text-black/35 select-none mr-2">$</span>
-              <span className="truncate">curl -fsSL https://raw.githubusercontent.com/Sajib023/AgentGuard/main/install.sh | bash</span>
+            {/* OS selector tabs */}
+            <div className="flex items-center gap-1.5 self-start">
               <button
-                onClick={() => copyCommand("curl -fsSL https://raw.githubusercontent.com/Sajib023/AgentGuard/main/install.sh | bash")}
-                className="ml-3 px-2.5 py-1 rounded-md text-[10px] tracking-wider font-sans uppercase font-medium bg-black/[0.05] hover:bg-black/[0.1] text-black/70 hover:text-black transition-colors shrink-0"
+                type="button"
+                onClick={() => setInstallOs("linux")}
+                className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all ${
+                  installOs === "linux"
+                    ? "bg-[#111] text-white shadow-xs font-medium"
+                    : "bg-black/[0.04] text-black/60 hover:text-black hover:bg-black/[0.08]"
+                }`}
               >
-                {copied ? "COPIED" : "COPY"}
+                Linux / macOS
+              </button>
+              <button
+                type="button"
+                onClick={() => setInstallOs("windows")}
+                className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all ${
+                  installOs === "windows"
+                    ? "bg-[#111] text-white shadow-xs font-medium"
+                    : "bg-black/[0.04] text-black/60 hover:text-black hover:bg-black/[0.08]"
+                }`}
+              >
+                Windows (PowerShell)
               </button>
             </div>
-            <a
-              href="https://github.com/Sajib023/AgentGuard"
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-colors text-xs font-medium tracking-widest text-center shrink-0 flex items-center justify-center gap-2"
-            >
-              <span>EXPLORE GITHUB</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </a>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex-1 flex items-center justify-between px-4 py-3 rounded-xl bg-white/90 border border-black/10 shadow-sm backdrop-blur-md font-mono text-xs text-[#111] overflow-x-auto min-w-0">
+                <span className="text-black/35 select-none mr-2 font-mono shrink-0">
+                  {installOs === "windows" ? "PS>" : "$"}
+                </span>
+                <span className="truncate selection:bg-black selection:text-white">
+                  {INSTALL_COMMANDS[installOs]}
+                </span>
+                <button
+                  onClick={() => copyCommand(INSTALL_COMMANDS[installOs])}
+                  className="ml-3 px-2.5 py-1 rounded-md text-[10px] tracking-wider font-sans uppercase font-medium bg-black/[0.05] hover:bg-black/[0.1] text-black/70 hover:text-black transition-colors shrink-0"
+                >
+                  {copiedCmd === INSTALL_COMMANDS[installOs] ? "COPIED" : "COPY"}
+                </button>
+              </div>
+              <a
+                href="https://github.com/Sajib023/AgentGuard"
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-3 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-colors text-xs font-medium tracking-widest text-center shrink-0 flex items-center justify-center gap-2"
+              >
+                <span>EXPLORE GITHUB</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
           </div>
 
           {/* 4 metrics — staggered after title */}
@@ -459,7 +506,7 @@ export default function AgentGuardPublicPage() {
                 features: ["Everything in Lightweight Mode", "Local Llama Guard 3 (1B quantized)", "Anthropic-style Contextual RAG", "ColBERT Late-Interaction MaxSim", "Cloudflare Quick Tunnel + Auth Code", "OpenCode, Claude & Codex hooks"],
                 highlight: true,
                 delay: 80,
-                cmd: "curl -fsSL https://raw.githubusercontent.com/Sajib023/AgentGuard/main/install.sh | bash",
+                cmd: INSTALL_COMMANDS[installOs],
               },
               {
                 name: "TEAM & CLUSTER",
@@ -500,7 +547,11 @@ export default function AgentGuardPublicPage() {
                       : "border border-black/10 text-black/70 hover:border-black/25 hover:text-black hover:bg-black/[0.04]"
                   }`}
                 >
-                  {copied ? "COPIED COMMAND" : "COPY INSTALL"}
+                  {copiedCmd === plan.cmd
+                    ? "COPIED COMMAND"
+                    : plan.highlight
+                    ? `COPY ${installOs === "windows" ? "WINDOWS" : "LINUX"} INSTALL`
+                    : "COPY COMMAND"}
                 </button>
               </BentoCard>
             ))}
@@ -535,25 +586,55 @@ export default function AgentGuardPublicPage() {
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05] mb-6">
             Guard your AI agents<br />with zero cloud leakage.
           </h2>
-          <p className="text-sm text-black/50 leading-relaxed mb-10 max-w-xl mx-auto">
-            Install with a single hardware-verified command. Works out of the box with OpenCode, Claude Code, OpenAI Codex CLI, and any Model Context Protocol host.
+          <p className="text-sm text-black/50 leading-relaxed mb-8 max-w-xl mx-auto">
+            Install with a single hardware-verified command. Works out of the box with OpenCode, Claude Code, OpenAI Codex CLI, and any Model Context Protocol host across Linux, macOS, and Windows.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
-            <button
-              onClick={() => copyCommand("curl -fsSL https://raw.githubusercontent.com/Sajib023/AgentGuard/main/install.sh | bash")}
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#111] text-white text-xs rounded-xl hover:bg-[#333] transition-colors tracking-widest font-mono font-medium"
-            >
-              {copied ? "COPIED INSTALL CMD" : "INSTALL AGENTGUARD"}
-            </button>
-            <a
-              href="https://github.com/Sajib023/AgentGuard"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-black/10 bg-white/70 hover:bg-white text-[#111] text-xs font-mono tracking-wider transition-colors"
-            >
-              VIEW DOCUMENTATION
-            </a>
+          <div className="flex flex-col items-center gap-3 max-w-md mx-auto">
+            {/* OS selector toggle */}
+            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-black/[0.04] border border-black/[0.06] mb-1">
+              <button
+                type="button"
+                onClick={() => setInstallOs("linux")}
+                className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-colors ${
+                  installOs === "linux"
+                    ? "bg-[#111] text-white font-medium"
+                    : "text-black/60 hover:text-black"
+                }`}
+              >
+                Linux / macOS
+              </button>
+              <button
+                type="button"
+                onClick={() => setInstallOs("windows")}
+                className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-colors ${
+                  installOs === "windows"
+                    ? "bg-[#111] text-white font-medium"
+                    : "text-black/60 hover:text-black"
+                }`}
+              >
+                Windows (PowerShell)
+              </button>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+              <button
+                onClick={() => copyCommand(INSTALL_COMMANDS[installOs])}
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#111] text-white text-xs rounded-xl hover:bg-[#333] transition-colors tracking-widest font-mono font-medium"
+              >
+                {copiedCmd === INSTALL_COMMANDS[installOs]
+                  ? "COPIED INSTALL CMD"
+                  : `INSTALL FOR ${installOs === "windows" ? "WINDOWS" : "LINUX / MAC"}`}
+              </button>
+              <a
+                href="https://github.com/Sajib023/AgentGuard"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-black/10 bg-white/70 hover:bg-white text-[#111] text-xs font-mono tracking-wider transition-colors text-center"
+              >
+                VIEW DOCUMENTATION
+              </a>
+            </div>
           </div>
         </div>
       </section>
