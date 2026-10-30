@@ -101,6 +101,8 @@ export function DashboardPreview() {
                 { time: "2026-10-24 21:48:02.149", sid: "ses_claude_01", agent: "Claude Code", event: "PreToolUse(bash)", risk: 85, verdict: "BLOCK", reason: "GraphRAG 3-Hop Exfiltration (AML.T0048)" },
                 { time: "2026-10-24 21:47:58.912", sid: "ses_opencode_88", agent: "OpenCode", event: "prompt.sanitize", risk: 40, verdict: "SANITIZE", reason: "Redacted GitHub PAT token [REDACTED:github_pat]" },
                 { time: "2026-10-24 21:47:45.301", sid: "ses_codex_03", agent: "Codex CLI", event: "PreToolUse(edit)", risk: 10, verdict: "ALLOW", reason: "Deterministic regex pass · Llama Guard clean" },
+                { time: "2026-10-24 21:47:41.120", sid: "ses_antigrav_07", agent: "Antigravity", event: "PreInvocation(tokens)", risk: 0, verdict: "ALLOW", reason: "usage mined from transcript delta · 88.0k tokens" },
+                { time: "2026-10-24 21:47:38.407", sid: "ses_openclaw_2A", agent: "OpenClaw", event: "before_tool_call", risk: 25, verdict: "APPROVE", reason: "Pending manual approval — operator allowed-once in approval UI" },
                 { time: "2026-10-24 21:47:20.088", sid: "ses_opencode_88", agent: "OpenCode", event: "circuit.eval", risk: 65, verdict: "WARN", reason: "Repeated tool args pattern detected (A-B loop 3x)" },
               ].map((row, idx) => (
                 <div key={idx} className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">

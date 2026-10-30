@@ -30,14 +30,16 @@ const STEPS = [
     file: "integrations/hooks.json",
     lang: "bash",
     code: [
-      { type: "comment", text: "# AgentGuard auto-wires OpenCode, Claude Code & Codex CLI" },
+      { type: "comment", text: "# AgentGuard auto-wires OpenCode, Claude Code, Codex CLI, Antigravity & OpenClaw" },
       { type: "command", text: "agentguard setup --pull-model --start" },
       { type: "gap" },
       { type: "output", text: "  ✓ OpenCode plugin: ~/.config/opencode/plugins/agentguard.js" },
       { type: "output", text: "  ✓ Claude Code hook: ~/.claude/settings.json (Pre/PostToolUse)" },
       { type: "output", text: "  ✓ Codex CLI hook: ~/.codex/hooks.json (UserPrompt/PreToolUse)" },
+      { type: "output", text: "  ✓ Antigravity hooks: ~/.gemini/config/hooks.json (PreToolUse/Stop)" },
+      { type: "output", text: "  ✓ OpenClaw plugin: ~/.openclaw/openclaw.json (tool + model hooks)" },
       { type: "gap" },
-      { type: "success", text: "✓ 3 agent runtimes shielded with fail-safe observe & enforce gates" },
+      { type: "success", text: "✓ 5 agent runtimes shielded with fail-safe observe & enforce gates" },
     ],
   },
   {
@@ -141,7 +143,7 @@ export function DevExSection() {
   const step = STEPS[active]
 
   return (
-    <section id="devex" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+    <section id="devex" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
       <div className="max-w-6xl mx-auto">
         <div className="mb-16">
           <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/[0.05] border border-black/[0.06] text-[10px] tracking-widest text-black/40 uppercase">

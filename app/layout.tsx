@@ -13,7 +13,7 @@ const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subse
 export const metadata: Metadata = {
   title: 'AgentGuard — Runtime Security & Governance for AI Agents',
   description: 'Local-first runtime security firewall, Threat-Intelligence RAG + GraphRAG lineage engine, Circuit Breaker, and Model Context Protocol (MCP) Hub for agentic coding tools.',
-  keywords: ['AgentGuard', 'AI agent security', 'runtime firewall', 'Threat-RAG', 'GraphRAG', 'circuit breaker', 'MCP server', 'OpenCode', 'Claude Code', 'Codex CLI'],
+  keywords: ['AgentGuard', 'AI agent security', 'runtime firewall', 'Threat-RAG', 'GraphRAG', 'circuit breaker', 'MCP server', 'OpenCode', 'Claude Code', 'Codex CLI', 'Google Antigravity', 'OpenClaw'],
   authors: [{ name: 'AgentGuard Team' }],
   openGraph: {
     title: 'AgentGuard — Runtime Security & Governance for AI Agents',

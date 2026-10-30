@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react"
 
 const AGENT_NAMES = [
   "claude-code", "opencode-worker", "codex-cli", "langgraph-agent",
+  "antigravity-hook", "openclaw-plugin",
   "cursor-hook", "cline-assistant", "windsurf-agent", "custom-mcp"
 ]
 
@@ -49,8 +50,9 @@ const SEED_ROWS: AgentRow[] = [
   { id: "A409", name: "opencode-worker",  event: "Blocked AML.T0048 multi-turn exfiltration chain",    tier: "Tier 3.5",   verdict: { label: "block",    color: "#ef4444" }, latency: "2.1ms", key: 1 },
   { id: "F812", name: "codex-cli",        event: "ColBERT MaxSim 0.91 match on MITRE AML.T0051",       tier: "Threat-RAG", verdict: { label: "block",    color: "#ef4444" }, latency: "1.9ms", key: 2 },
   { id: "3C98", name: "langgraph-agent",  event: "Passed MLCommons S1-S15 hazard evaluation",          tier: "LlamaGuard", verdict: { label: "allow",    color: "#10b981" }, latency: "5.4ms", key: 3 },
-  { id: "D110", name: "cursor-hook",      event: "Loop breaker tripped: consecutive tool calls > 5",   tier: "Breaker",    verdict: { label: "pause",    color: "#8b5cf6" }, latency: "0.5ms", key: 4 },
-  { id: "882A", name: "custom-mcp",       event: "Operator approved rm -rf build/ tool execution",     tier: "Gateway",    verdict: { label: "approve",  color: "#3b82f6" }, latency: "1.2ms", key: 5 },
+  { id: "D110", name: "antigravity-hook", event: "Sanitized tool args via transcript-gated overwrite", tier: "Tier 3",     verdict: { label: "sanitize", color: "#f59e0b" }, latency: "1.1ms", key: 4 },
+  { id: "B5F4", name: "openclaw-plugin",  event: "Loop breaker tripped: consecutive tool calls > 5",   tier: "Breaker",    verdict: { label: "pause",    color: "#8b5cf6" }, latency: "0.5ms", key: 5 },
+  { id: "882A", name: "custom-mcp",       event: "Operator approved rm -rf build/ tool execution",     tier: "Gateway",    verdict: { label: "approve",  color: "#3b82f6" }, latency: "1.2ms", key: 6 },
 ]
 
 export function LiveAgentFeed() {

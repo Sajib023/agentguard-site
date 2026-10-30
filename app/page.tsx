@@ -25,11 +25,12 @@ function useInView(threshold = 0.15) {
 }
 
 // ─── Bento card ──────────────────────────────────────────────────────────────
-function BentoCard({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+function BentoCard({ id, children, className = "", delay = 0 }: { id?: string; children: React.ReactNode; className?: string; delay?: number }) {
   const { ref, inView } = useInView(0.1)
   return (
     <div
       ref={ref}
+      id={id}
       className={`group relative rounded-2xl border border-black/[0.07] bg-white overflow-hidden transition-all duration-700 hover:border-black/[0.15] hover:bg-[#fafaf8] ${className}`}
       style={{
         opacity: inView ? 1 : 0,
@@ -172,7 +173,7 @@ export default function AgentGuardPublicPage() {
               transition: "opacity 0.9s cubic-bezier(0.16,1,0.3,1) 80ms, transform 0.9s cubic-bezier(0.16,1,0.3,1) 80ms",
             }}
           >
-            A lightweight local daemon that observes and governs every prompt, tool argument, secret, and loop across OpenCode, Claude Code, Codex CLI, and MCP clients. With 5-tier deterministic-to-neural inspection, Threat-RAG + ColBERT MaxSim, and GraphRAG 3-hop attack lineage.
+            A lightweight local daemon that observes and governs every prompt, tool argument, secret, and loop across OpenCode, Claude Code, Codex CLI, Google Antigravity, OpenClaw, and MCP clients. With 5-tier deterministic-to-neural inspection, Threat-RAG + ColBERT MaxSim, and GraphRAG 3-hop attack lineage.
           </p>
 
           {/* One-click install command snippet */}
@@ -263,7 +264,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── SYSTEM ARCHITECTURE (BENTO) ────────────────────────────────────── */}
-      <section id="architecture" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="architecture" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <PixelIcon type="platform" size={40} />
@@ -275,7 +276,7 @@ export default function AgentGuardPublicPage() {
 
           <div className="grid grid-cols-12 gap-3" onMouseMove={handleMouse}>
             {/* Big feature card — 5-tier firewall overview */}
-            <BentoCard className="col-span-12 p-8 min-h-[260px] flex flex-col justify-between relative overflow-hidden" delay={0}>
+            <BentoCard id="rag" className="scroll-mt-28 col-span-12 p-8 min-h-[260px] flex flex-col justify-between relative overflow-hidden" delay={0}>
               <img
                 src="/images/arc.png"
                 alt="System Architecture Caustics"
@@ -324,7 +325,7 @@ export default function AgentGuardPublicPage() {
               </p>
             </BentoCard>
 
-            <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[220px]" delay={140}>
+            <BentoCard id="breaker" className="scroll-mt-28 col-span-12 md:col-span-4 p-8 min-h-[220px]" delay={140}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5 bg-white/60">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
@@ -334,7 +335,7 @@ export default function AgentGuardPublicPage() {
               </p>
             </BentoCard>
 
-            <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[220px]" delay={200}>
+            <BentoCard id="mcp" className="scroll-mt-28 col-span-12 md:col-span-4 p-8 min-h-[220px]" delay={200}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5 bg-white/60">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
               </div>
@@ -348,7 +349,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── FOUR DEFENSE PILLARS (STACKING CARDS) ─────────────────────────── */}
-      <section id="firewall" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="firewall" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
@@ -368,7 +369,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── HOW IT WORKS (INSPECTION LIFECYCLE) ────────────────────────────── */}
-      <section id="workflow" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] overflow-hidden">
+      <section id="workflow" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <PixelIcon type="workflow" size={40} />
@@ -380,7 +381,7 @@ export default function AgentGuardPublicPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3" onMouseMove={handleMouse}>
             {[
-              { n: "01", title: "Intercept", desc: "Hooks observe user prompts, pre-tool arguments, and tool outputs before execution occurs in OpenCode, Claude Code, or Codex CLI.", delay: 0 },
+              { n: "01", title: "Intercept", desc: "Hooks observe user prompts, pre-tool arguments, and tool outputs before execution occurs in OpenCode, Claude Code, Codex CLI, Antigravity, or OpenClaw.", delay: 0 },
               { n: "02", title: "Sanitize", desc: "Secrets (AWS, GitHub, PEM keys) are redacted in place. Base64 is recursively unpacked and re-scanned for obfuscated payloads.", delay: 80 },
               { n: "03", title: "Correlate", desc: "Contextual RAG evaluates ColBERT MaxSim against MITRE ATLAS while the Knowledge Graph evaluates 3-hop exfiltration lineage.", delay: 140 },
               { n: "04", title: "Enforce", desc: "The policy voter selects the decisive action: allow, sanitize in-place, hold for operator approval, or immediately block.", delay: 200 },
@@ -400,7 +401,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── AMOLED DEVELOPER DASHBOARD SHOWCASE ───────────────────────────── */}
-      <section id="dashboard" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="dashboard" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
@@ -440,7 +441,7 @@ export default function AgentGuardPublicPage() {
         <div className="flex" style={{ animation: "marqueeRight 22s linear infinite" }}>
           {[...Array(3)].map((_, rep) => (
             <div key={rep} className="flex shrink-0">
-              {["OpenCode Plugin", "Claude Code Hooks", "Codex CLI Integration", "LangGraph Callback Handler", "stdio MCP Transport", "Streamable HTTP JSON-RPC", "Postgres MCP Connector", "GitHub MCP Connector"].map((cap) => (
+              {["OpenCode Plugin", "Claude Code Hooks", "Codex CLI Integration", "Antigravity Hooks", "OpenClaw Plugin", "LangGraph Callback Handler", "stdio MCP Transport", "Streamable HTTP JSON-RPC", "Postgres MCP Connector", "GitHub MCP Connector"].map((cap) => (
                 <div key={cap} className="flex items-center gap-6 px-10 py-5 border-r border-black/[0.06] shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-black/15 shrink-0" />
                   <span className="text-xs font-mono text-black/40 whitespace-nowrap tracking-wide">{cap}</span>
@@ -452,7 +453,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── LIVE AUDIT FEED ───────────────────────────────────────────────── */}
-      <section id="live" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="live" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -477,7 +478,7 @@ export default function AgentGuardPublicPage() {
       </section>
 
       {/* ── QUICKSTART & DEPLOYMENT POSTURE ─────────────────────────────────── */}
-      <section id="quickstart" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="quickstart" className="scroll-mt-24 py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 flex flex-col items-center">
             <PixelIcon type="pricing" size={40} />
@@ -503,7 +504,7 @@ export default function AgentGuardPublicPage() {
                 price: "Local",
                 period: "Ollama",
                 sub: "Hardware-verified neural safety",
-                features: ["Everything in Lightweight Mode", "Local Llama Guard 3 (1B quantized)", "Anthropic-style Contextual RAG", "ColBERT Late-Interaction MaxSim", "Cloudflare Quick Tunnel + Auth Code", "OpenCode, Claude & Codex hooks"],
+                features: ["Everything in Lightweight Mode", "Local Llama Guard 3 (1B quantized)", "Anthropic-style Contextual RAG", "ColBERT Late-Interaction MaxSim", "Cloudflare Quick Tunnel + Auth Code", "OpenCode, Claude, Codex, Antigravity & OpenClaw hooks"],
                 highlight: true,
                 delay: 80,
                 cmd: INSTALL_COMMANDS[installOs],
@@ -587,7 +588,7 @@ export default function AgentGuardPublicPage() {
             Guard your AI agents<br />with zero cloud leakage.
           </h2>
           <p className="text-sm text-black/50 leading-relaxed mb-8 max-w-xl mx-auto">
-            Install with a single hardware-verified command. Works out of the box with OpenCode, Claude Code, OpenAI Codex CLI, and any Model Context Protocol host across Linux, macOS, and Windows.
+            Install with a single hardware-verified command. Works out of the box with OpenCode, Claude Code, OpenAI Codex CLI, Google Antigravity, OpenClaw, and any Model Context Protocol host across Linux, macOS, and Windows.
           </p>
 
           <div className="flex flex-col items-center gap-3 max-w-md mx-auto">
@@ -666,7 +667,6 @@ export default function AgentGuardPublicPage() {
             {[
               { label: "GitHub", href: "https://github.com/Sajib023/AgentGuard" },
               { label: "Docs",   href: "https://github.com/Sajib023/AgentGuard#readme" },
-              { label: "MIT",    href: "https://github.com/Sajib023/AgentGuard/blob/main/LICENSE" },
             ].map(l => (
               <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="text-xs text-black/35 hover:text-black transition-colors tracking-wider">{l.label}</a>
             ))}
