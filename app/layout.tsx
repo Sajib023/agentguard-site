@@ -11,21 +11,21 @@ const _courierPrime = Courier_Prime({ weight: ["400", "700"], subsets: ["latin"]
 const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'AgentGuard — Runtime Security & Governance for AI Agents',
-  description: 'Local-first runtime security firewall, Threat-Intelligence RAG + GraphRAG lineage engine, Circuit Breaker, and Model Context Protocol (MCP) Hub for agentic coding tools.',
+  title: 'AgentGuard — Local Security for Coding Agents',
+  description: 'Help block risky actions, redact secrets, and control agent spend with local security checks. Watch real dashboard recordings and follow the installation guide.',
   keywords: ['AgentGuard', 'AI agent security', 'runtime firewall', 'Threat-RAG', 'GraphRAG', 'circuit breaker', 'MCP server', 'OpenCode', 'Claude Code', 'Codex CLI', 'Google Antigravity', 'OpenClaw'],
   authors: [{ name: 'AgentGuard Team' }],
   openGraph: {
-    title: 'AgentGuard — Runtime Security & Governance for AI Agents',
-    description: 'Local-first runtime security firewall, Threat-Intelligence RAG + GraphRAG lineage engine, Circuit Breaker, and Model Context Protocol (MCP) Hub.',
+    title: 'AgentGuard — Local Security for Coding Agents',
+    description: 'Help block risky actions, redact secrets, and control agent spend with local security checks. See AgentGuard in action and set it up on your machine.',
     type: 'website',
     url: 'https://github.com/Sajib023/AgentGuard',
     siteName: 'AgentGuard',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AgentGuard — Runtime Security & Governance for AI Agents',
-    description: 'Local-first runtime security firewall, Threat-Intelligence RAG + GraphRAG lineage engine, Circuit Breaker, and Model Context Protocol (MCP) Hub.',
+    title: 'AgentGuard — Local Security for Coding Agents',
+    description: 'Help block risky actions, redact secrets, and control agent spend with local security checks. See AgentGuard in action and set it up on your machine.',
   },
   icons: {
     icon: [
