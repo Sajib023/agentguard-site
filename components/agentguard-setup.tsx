@@ -131,7 +131,7 @@ export function AgentGuardSetup() {
             <p>Use the default installer for local Llama Guard checks. It checks your hardware and asks before installing Ollama and the model. This flow starts AgentGuard and can create a Cloudflare dashboard tunnel when <code>cloudflared</code> is available.</p>
             <Command key={`${platform}-full`} command={selected.full} label="Full AI install command" />
           </details>
-          <a className={demoStyles.textLink} href="https://github.com/Sajib023/AgentGuard#quickstart" target="_blank" rel="noreferrer">Read the installation docs <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className={demoStyles.textLink} href="https://github.com/Sajibv1/AgentGuard#quickstart" target="_blank" rel="noreferrer">Read the installation docs <ArrowUpRight size={16} aria-hidden="true" /></a>
           <section id="remote-access" className={styles.remoteAccess} aria-labelledby="remote-access-heading">
             <h3 id="remote-access-heading">Access your dashboard remotely.</h3>
             <p className={styles.remoteIntro}>AgentGuard creates a public HTTPS URL through Cloudflare Quick Tunnel, so you can check sessions and security events from another device. No Cloudflare account required.</p>
@@ -147,7 +147,7 @@ export function AgentGuardSetup() {
                   <div><dt>A temporary connection</dt><dd>The URL lasts while the tunnel is running. A restart creates a new URL and access code. AgentGuard still runs on your machine; remote dashboard traffic passes through Cloudflare.</dd></div>
                 </dl>
                 <p className={styles.tunnelNote}>Tunneling is enabled by default when <code>cloudflared</code> is available. The installer attempts to install it automatically. If no public URL appears, check <code>agentguard status</code> and <code>~/.agentguard/agentguard.log</code>.</p>
-                <a className={demoStyles.textLink} href="https://github.com/Sajib023/AgentGuard#remote-access--cloudflare-quick-tunnel--access-code-auth" target="_blank" rel="noreferrer">Read the remote access docs <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className={demoStyles.textLink} href="https://github.com/Sajibv1/AgentGuard#remote-access--cloudflare-quick-tunnel--access-code-auth" target="_blank" rel="noreferrer">Read the remote access docs <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
               <div className={styles.tunnelCommands}>
                 <div>

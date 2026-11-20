@@ -57,7 +57,7 @@ export function MobileNav() {
 
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/Sajib023/AgentGuard"
+              href="https://github.com/Sajibv1/AgentGuard"
               target="_blank"
               rel="noreferrer"
               className="text-[11px] px-3.5 py-1.5 rounded-xl border border-black/10 text-black/70 hover:text-black hover:border-black/25 hover:bg-black/[0.04] transition-colors duration-200 tracking-wide hidden sm:inline-flex items-center gap-1.5"
@@ -118,7 +118,7 @@ export function MobileNav() {
                 INSTALL AGENTGUARD
               </a>
               <a
-                href="https://github.com/Sajib023/AgentGuard"
+                href="https://github.com/Sajibv1/AgentGuard"
                 target="_blank"
                 rel="noreferrer"
                 className="w-full text-center text-[11px] px-4 py-2 rounded-xl border border-black/10 text-black/70 hover:text-black transition-colors duration-200 tracking-wide"

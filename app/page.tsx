@@ -37,7 +37,7 @@ export default function AgentGuardPublicPage() {
             </dl>
             <div className={styles.overviewFooter}>
               <p>Inspection and event storage run locally. Optional remote dashboard access routes through Cloudflare; your agent’s own model and network connections are separate.</p>
-              <a href="https://github.com/Sajib023/AgentGuard#how-each-part-works" target="_blank" rel="noreferrer" className={demoStyles.textLink}>Read the technical docs <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href="https://github.com/Sajibv1/AgentGuard#how-each-part-works" target="_blank" rel="noreferrer" className={demoStyles.textLink}>Read the technical docs <ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -53,7 +53,7 @@ export default function AgentGuardPublicPage() {
             </div>
             <div className={styles.closingActions}>
               <a href="#quickstart" className={styles.primaryAction}>Open the setup guide <ArrowUpRight size={18} aria-hidden="true" /></a>
-              <a href="https://github.com/Sajib023/AgentGuard#quickstart" target="_blank" rel="noreferrer" className={styles.textLink}>Read the documentation <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href="https://github.com/Sajibv1/AgentGuard#quickstart" target="_blank" rel="noreferrer" className={styles.textLink}>Read the documentation <ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -67,7 +67,7 @@ export default function AgentGuardPublicPage() {
             <a href="#architecture">How it works</a>
             <a href="#quickstart">Setup</a>
             <a href="#remote-access">Remote access</a>
-            <a href="https://github.com/Sajib023/AgentGuard" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a href="https://github.com/Sajibv1/AgentGuard" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
           </nav>
           <p>© 2026 AgentGuard. Local-first security for coding agents.</p>
         </div>

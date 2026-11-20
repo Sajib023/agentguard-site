@@ -153,7 +153,7 @@ export function AgentGuardHero() {
                   {copyStatus === "copied" ? "COPIED" : "COPY"}
                 </button>
               </div>
-              <a href="https://github.com/Sajib023/AgentGuard" target="_blank" rel="noreferrer" className="px-6 py-3 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-colors text-xs font-medium tracking-widest text-center shrink-0 flex items-center justify-center gap-2">
+              <a href="https://github.com/Sajibv1/AgentGuard" target="_blank" rel="noreferrer" className="px-6 py-3 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-colors text-xs font-medium tracking-widest text-center shrink-0 flex items-center justify-center gap-2">
                 <span>EXPLORE GITHUB</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
               </a>

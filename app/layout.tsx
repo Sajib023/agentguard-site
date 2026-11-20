@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'AgentGuard — Local Security for Coding Agents',
     description: 'Help block risky actions, redact secrets, and control agent spend with local security checks. See AgentGuard in action and set it up on your machine.',
     type: 'website',
-    url: 'https://github.com/Sajib023/AgentGuard',
+    url: 'https://github.com/Sajibv1/AgentGuard',
     siteName: 'AgentGuard',
   },
   twitter: {
